@@ -1,0 +1,8 @@
+# sarvesh-lean-base-v1: Team B lean budget on Dipin base-v3 prompt/sampling.
+# 8 min / 40 calls keeps ~120 hidden tasks inside 12 h (worst case ~9.6 h of caps).
+# timeout_seconds 240 matches Team B lean (slow requests tests).
+evaluation:
+  timeout_seconds: 240
+  max_tool_calls: 40
+  max_time_minutes: 8
+  max_turns: 80
