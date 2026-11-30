@@ -52,7 +52,7 @@ Review is a rotation: Dipin → Sarvesh → Khushi → Poushali → Bhoomika →
 |---|---|---|---|---|---|
 | `baseline` | — | unmodified sample (1 min / 10 calls) | — | **2/30** | not submitted |
 | `dipin-step-budget-v1` (control) | Dipin | 4.5 min / 50 calls | 2/10, 1/10 | **not run** | not submitted |
-| `khushi-structured-prompt-v1` | Khushi | structured-loop prompt | 1/10 | **5/30** | not submitted |
+| `khushi-structured-prompt-v1` | Khushi | structured-loop prompt | 1/10 | **5/30** | **submitted Nov 27** (ref 58985642) → **0.10** public score |
 | `khushi-anti-looping-v2` | Khushi | time-budget prompt | 2/10, 1/10 | — (negative, closed) | — |
 | `sarvesh-sampling-v1` | Sarvesh | thinking off | 2/10 | — | not submitted |
 | `bhoomika-lora-patches-v1` | Bhoomika | LoRA on reference patches (alpha 8) | 2/10 | **5/30** | **submitted Nov 22** (ref 58709756, pending) |
@@ -74,6 +74,7 @@ Takeaways: every variant lands at 1–2/10 on smoke, and the control alone score
 - Nov 22: `bhoomika-lora-patches-v1` (ref 58709756) → **0.10** (local dev 5/30 = 16.7%). Public leaderboard top: many teams tied at 0.24.
 - Nov 23: `poushali-skills-pack-v1` (ref 58798802, PR #22, local dev **6/30**, best so far: Khushi V1's 5 tasks + `fastapi_14616`) → pending. Built from her branch at `08f7b70` (SKILL.md sha `bb7d2d4e…`, all 9 files hash-checked) via the private dataset `dipinjassal/g5a-poushali-skills-v1` and notebook `g5a-submit-poushali-skills-pack-v1`. → **0.12** (scored Nov 25 ~04:00 UTC, ~29 h).
 - Nov 25: `dipin-base-v3` (ref 58866941, git `7f7b4dc`) → **0.13**, best so far (scored ~26–28 h after submitting). Not dev-run: Dipin's weekly GPU quota (30 h) ran out; base-v2 (same minus thinking 1024) scored dev 6/30. Built via the private dataset `dipinjassal/g5a-dipin-base` (holds base-v2 and base-v3) and notebook `g5a-submit-dipin-base-v3`, all 10 files hash-checked.
+- Nov 27: `khushi-structured-prompt-v1` (ref 58985642, git `6e5a534`, local dev **5/30** = 16.7%, RUN-007) → **0.10** public score (status complete, no errors; private score not available). Ties `bhoomika-lora-patches-v1` (0.10) and is below the 0.12 and 0.13 above. Submitted 06:24 UTC from Khushi's own Kaggle account (`khushidonda`, team `GROUP_PROGRAMMING_05_a`; Dipin asked her to, per Khushi) via the private CPU notebook `khushidonda/g5a-submit-khushi-structured-prompt-v1` (version 1). The notebook embeds the locally validated `submission.zip` (sha256 `a237cd06…`, 11 files hash-checked against `6e5a534`, adapter weights `dcbedd98…`), so no dataset was uploaded.
 - Next in line: `dipin-base-v2` (dev 6/30) if base-v3 scores ≤ 0.12; combined v2 is superseded.
 **How to submit (code competition):** uploading a zip with `kaggle competitions submit -f` fails with 400. The submission must be a notebook's
 `/kaggle/working/submission.zip` output: push a CPU notebook (internet off, competition + `dipinjassal/g5a-agents` attached) that copies the variant
@@ -299,6 +300,7 @@ Each variant `README.md` has exactly three lines:
   - GPU runs: 2-task smoke check Nov 13 (4× L4, 1/2, not a score). 10-task smoke Nov 14: **1/10** (6 empty, 3 failed). Matched control run Nov 14
     (same tree and settings, Khushi's quota): **1/10**, same task. Dev run Nov 14 (RUN-007): **5/30**, logged next to the baseline.
     Branch `khushi/structured-prompt-v1` at `6e5a534`, pushed; draft PR #8.
+  - **Official Kaggle result (Nov 27):** submission `58985642` (06:24 UTC, by `khushidonda`, team `GROUP_PROGRAMMING_05_a`) is complete with a public score of **0.10**, no errors, private score not available. This is Kaggle's public score; the local dev 5/30 above is from our harness, not Kaggle's official scorer. Details in the Kaggle submissions list above.
   - *Proposed controlled comparison (pending Dipin's formal confirmation of the rule-1 exception):*
     - **Control:** `dipin-step-budget-v1` (V2 budget: 4.5 min / 50 tool calls, baseline prompt).
     - **Treatment:** the same folder copied, with only `prompts/system.md` (and the README) changed.
@@ -360,7 +362,7 @@ Each variant `README.md` has exactly three lines:
 | Tue Nov 10 | Sarvesh | Baseline (unmodified sample agent) |
 | Wed Nov 11 | Spare | Early variant if someone is ready |
 | Thu Nov 12 | Spare | Early variant if someone is ready |
-| Fri Nov 13 | Khushi | V1 Structured loop prompt *(being rescheduled; new date to agree with Dipin)* |
+| Fri Nov 13 | Khushi | V1 Structured loop prompt *(rescheduled; submitted Nov 27, ref 58985642 → 0.10 public score)* |
 | Sat Nov 14 | Sarvesh | V1 Sampling settings |
 | Sun Nov 15 | Poushali | V1 Skills pack |
 | Mon Nov 16 | Dipin | V1 Output trimming |
