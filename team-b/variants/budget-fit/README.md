@@ -21,7 +21,7 @@ Both must hold to submit. If (1) holds but (2) fails, lower `max_tool_calls` bef
 The longer budget was chosen after looking at base's timeouts on dev (15/30). The team guide says not to iterate on dev, so treat this variant's dev score as optimistic; the Kaggle score is the real result.
 
 ## Results
-**Dev (30 tasks, run 20261125T174222Z, L4x4):** 6/30, base 7/30. Passes: fastapi_14077, 14301, 14492, rich_3278, 3718, 3905 (base minus rich_3063; no new passes). Session timeouts 5 (base 15), context-window errors 0 (base 2), mean 4.8 min per task (max 8.2). 22 of 24 failures submitted a patch that failed the tests; 5 tasks cannot be graded locally (missing `dirty_equals` / `inline_snapshot`).
+**Dev (30 tasks, run 20261125T174222Z, L4x4):** 6/30, base 7/30. Passes: fastapi_14077, 14301, 14492, rich_3278, 3718, 3905 (base minus rich_3063; no new passes). Session timeouts 5 (base 15), context-window errors 0 (base 2), mean 4.8 min per task (max 8.2). Of the 24 failures, 22 submitted a non-empty patch and 2 were empty. Those 22 **include** 8 FastAPI tasks whose grading test could not import a test package missing from the local sandbox (`dirty_equals`: fastapi_12942, 13713, 14303, 14356; `inline_snapshot`: fastapi_13207, 14186, 14246, 14262), so they are ungradable locally rather than wrong fixes. That leaves 14 patches that ran their tests and failed. (An earlier version of this line said 5 ungradable tasks; recounted from the `test_output` of every task in this run.)
 
 **Gate:** missed by one task (6 < 7). Submitted anyway on 2026-11-25 because a 1-task gap is within noise, timeouts fell by two thirds and the recipe has outside evidence.
 

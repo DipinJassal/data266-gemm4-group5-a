@@ -1,6 +1,6 @@
 # budget-fit-2: budget-fit + 40 tool calls + two pre-submit checks
 
-**Status:** built and validated, **not run** and not submitted. Do not submit before a dev run passes the gate below.
+**Status:** built and validated; dev run by Ishan. Not submitted.
 
 **What changed vs `variants/budget-fit`:**
 - `eval_config.yaml`: `max_tool_calls` 28 -> **40** (8 min, 240 s, 80 turns unchanged).
@@ -16,4 +16,4 @@
 The 40-call cap and the `compile()` check came from looking at budget-fit's dev failures. The team guide says not to iterate on dev, so any dev score of this variant is optimistic; only a Kaggle score is a real result.
 
 ## Results
-Not run: the weekly Kaggle GPU quota on the account used for dev runs is spent until 2026-11-28 00:00 UTC. `harness/validate.py` OK and `run_kaggle.py --dry-run` structural checks pass.
+Dev run by Ishan (the original account's GPU quota was spent until 2026-11-28). Ishan adds the score and a link to the run evidence in his own log entry. Not submitted to Kaggle. `harness/validate.py` OK and `run_kaggle.py --dry-run` structural checks pass.
