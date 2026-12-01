@@ -18,7 +18,7 @@ Naveen | Team B | One presentation slide | Updated November 30, 2026
 
 **Takeaway:** The evaluated verification changes showed no demonstrated improvement. Edit-early traces show limited instruction compliance. Lean-test compliance remains unmeasured.
 
-Speaker note: Pilots are four executions of the same two unique tasks, without a matched base pilot. Dev is validation used for selection; the base's 7/30 and pass list are team-reported. Do not compare pilot fractions directly with the dev score. Trace request ordinals are not identical to harness tool counts. Edit-early's source and evidence merged through PR #31; no official submission or performance gain is claimed. Lean-test used a separate 480-second parent budget. Its dev result was used for selection. The 20-execution retrieval-smoke analysis is complete and retained for group-only sharing. Original sample-baseline submission confirmed running by screenshot. Submission ID and score remain pending.
+Speaker note: Pilots are four executions of the same two unique tasks, without a matched base pilot. Dev is validation used for selection; the base's 7/30 and pass list are team-reported. Do not compare pilot fractions directly with the dev score. Trace request ordinals are not identical to harness tool counts. Edit-early's source and evidence merged through PR #31; no official submission or performance gain is claimed. Lean-test used a separate 480-second parent budget. Its dev result was used for selection. The 20-execution retrieval-smoke analysis is complete and retained for group-only sharing. The original Kaggle sample baseline (1 min / 10 tool calls) completed with a public score of 0.05.
 
 Lean-test evidence: [PR #39](https://github.com/DipinJassal/data266-gemm4-group5-a/pull/39).
 
